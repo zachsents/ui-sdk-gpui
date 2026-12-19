@@ -18,8 +18,8 @@ cd settings
 ```toml
 [dependencies]
 ui-sdk = { git = "https://github.com/zachsents/ui-sdk-gpui", tag = "v0.5.0" }
-gpui = { git = "https://github.com/zed-industries/zed.git", rev = "2f808b3c2de049ecfdbad0fdb26763cebfcaa3b4" }
-gpui_platform = { git = "https://github.com/zed-industries/zed.git", rev = "2f808b3c2de049ecfdbad0fdb26763cebfcaa3b4", features = ["font-kit"] }
+gpui = "0.3"
+gpui_platform = { version = "0.3", features = ["font-kit"] }
 
 [profile.dev.package]
 taffy = { opt-level = 3 }
@@ -71,7 +71,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Settings::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

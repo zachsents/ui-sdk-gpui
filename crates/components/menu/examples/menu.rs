@@ -9,6 +9,7 @@ use gpui::{
     App, AppContext, Bounds, Context, Entity, IntoElement, ParentElement, Render, Rgba, SharedString,
     StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb, size, text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_kernel::{ActionOutcome, Part};
 use ui_sdk_menu::{
     Menu, MenuCheckboxItemProps, MenuCheckboxItemState, MenuContent, MenuContentProps, MenuContextTriggerProps,
@@ -428,7 +429,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

@@ -7,6 +7,7 @@ use gpui::{
     Orientation, ParentElement, Render, SharedString, Stateful, StatefulInteractiveElement, Styled,
     Window, WindowBounds, WindowOptions, div, px, rgb, size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_kernel::Part;
 use ui_sdk_kernel::roles::Role;
 use ui_sdk_scroll_area::{
@@ -232,7 +233,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

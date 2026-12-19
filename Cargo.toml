@@ -10,10 +10,9 @@ repository = "https://github.com/zachsents/ui-sdk-gpui"
 rust-version = "1.98"
 
 [workspace.dependencies]
-gpui = { git = "https://github.com/zed-industries/zed.git", rev = "2f808b3c2de049ecfdbad0fdb26763cebfcaa3b4" }
-gpui_platform = { git = "https://github.com/zed-industries/zed.git", rev = "2f808b3c2de049ecfdbad0fdb26763cebfcaa3b4", features = ["font-kit"] }
+gpui = "0.3"
+gpui_platform = { version = "0.3", features = ["font-kit"] }
 log = "0.4"
-reqwest_client = { git = "https://github.com/zed-industries/zed.git", rev = "2f808b3c2de049ecfdbad0fdb26763cebfcaa3b4" }
 ui-sdk = { path = "crates/ui-sdk" }
 ui-sdk-accordion = { path = "crates/components/accordion" }
 ui-sdk-autocomplete = { path = "crates/components/autocomplete" }
@@ -104,8 +103,8 @@ split-debuginfo = "unpacked"
 debug = "limited"
 
 [profile.dev.package]
-gpui_macros = { opt-level = 3 }
-derive_refineable = { opt-level = 3 }
+gpui-macros = { opt-level = 3 }
+gpui_derive_refineable = { opt-level = 3 }
 quote = { opt-level = 3 }
 syn = { opt-level = 3 }
 proc-macro2 = { opt-level = 3 }

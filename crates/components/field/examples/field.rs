@@ -3,6 +3,7 @@
 //! set a switch disables.
 
 use gpui::prelude::FluentBuilder;
+use gpui::TaskExt as _;
 use gpui::{
     App, AppContext, Bounds, Context, Entity, Focusable, IntoElement, ParentElement, Render,
     Rgba, StatefulInteractiveElement, Styled, Subscription, Window, WindowBounds, WindowOptions,
@@ -368,7 +369,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

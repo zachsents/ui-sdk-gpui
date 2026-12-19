@@ -9,6 +9,7 @@ use gpui::{
     ParentElement, Render, Stateful, StatefulInteractiveElement, Styled, Window, WindowBounds,
     WindowOptions, div, px, relative, rgb, size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_number::{NumberFormatOptions, NumberStyle};
 use ui_sdk_progress::{NumberFormat, Progress, ProgressOptions, ProgressState};
 
@@ -186,7 +187,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

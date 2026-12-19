@@ -4,6 +4,7 @@
 use std::sync::Arc;
 
 use gpui::prelude::FluentBuilder;
+use gpui::TaskExt as _;
 use gpui::{
     App, AppContext, Bounds, BoxShadow, Context, Entity, Image, ImageFormat, ImageSource, IntoElement,
     ObjectFit, ParentElement, Render, SharedString, StatefulInteractiveElement, Styled, StyledImage,
@@ -382,7 +383,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

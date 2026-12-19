@@ -7,19 +7,19 @@ An unofficial Rust port of Vercel's [UI SDK](https://ui-sdk.dev) (`@ui-sdk/core`
 The components are headless. Each one brings its keyboard, focus and screen reader behavior, and you render its parts (a select's trigger, items and popup) and style them from their state with gpui methods. The port follows the original closely, so the [UI SDK docs](https://ui-sdk.dev/docs) describe how every component behaves; the Rust API keeps its names, in snake_case.
 
 > [!NOTE]
-> This is a beta port of a beta library. It builds against one pinned revision of gpui, has only been run on macOS, and isn't on crates.io. It isn't affiliated with Vercel or Zed Industries.
+> This is a beta port of a beta library. It builds against gpui 0.3 from crates.io, has only been run on macOS, and isn't on crates.io itself. It isn't affiliated with Vercel or Zed Industries.
 
 ## Quick Start
 
 You need Rust 1.98 or later and, on macOS, Xcode's Metal toolchain (on Xcode 26 and later, `xcodebuild -downloadComponent MetalToolchain`).
 
-Depend on a tag of this repository, with gpui from the Zed revision that tag pins:
+Depend on a tag of this repository, with the gpui release that tag builds against:
 
 ```toml
 [dependencies]
 ui-sdk = { git = "https://github.com/zachsents/ui-sdk-gpui", tag = "v0.5.0" }
-gpui = { git = "https://github.com/zed-industries/zed.git", rev = "2f808b3c2de049ecfdbad0fdb26763cebfcaa3b4" }
-gpui_platform = { git = "https://github.com/zed-industries/zed.git", rev = "2f808b3c2de049ecfdbad0fdb26763cebfcaa3b4", features = ["font-kit"] }
+gpui = "0.3"
+gpui_platform = { version = "0.3", features = ["font-kit"] }
 env_logger = "0.11"
 
 # Debug builds lay out slowly without these.
@@ -28,7 +28,7 @@ taffy = { opt-level = 3 }
 resvg = { opt-level = 3 }
 ```
 
-Copy the `rev` exactly: another revision means a second copy of gpui, whose types don't match the components'. When you move to a newer tag, take the gpui revision from its `Cargo.toml`. Without `font-kit`, gpui renders no text on macOS.
+Keep gpui at the version the tag takes: another version means a second copy of gpui, whose types don't match the components'. When you move to a newer tag, take the gpui version from its `Cargo.toml`. Without `font-kit`, gpui renders no text on macOS.
 
 A switch with a label:
 
@@ -103,7 +103,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Settings::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

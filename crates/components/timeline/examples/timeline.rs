@@ -9,6 +9,7 @@ use gpui::{
     SharedString, Stateful, StatefulInteractiveElement, Styled, Task, Window, WindowBounds,
     WindowOptions, div, px, rgb, size, transparent_black,
 };
+use gpui::TaskExt as _;
 use ui_sdk_timeline::{
     Timeline, TimelineItemState, TimelineOptions, TimelineOrientation, TimelineStatus,
 };
@@ -264,7 +265,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

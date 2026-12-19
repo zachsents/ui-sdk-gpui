@@ -6,6 +6,7 @@ use gpui::{
     App, AppContext, Bounds, Context, Div, Entity, InteractiveElement, IntoElement, ParentElement, Render, Stateful,
     StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb, size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_meter::{Meter, MeterOptions, NumberFormat};
 use ui_sdk_number::{NumberFormatOptions, NumberStyle};
 
@@ -175,7 +176,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

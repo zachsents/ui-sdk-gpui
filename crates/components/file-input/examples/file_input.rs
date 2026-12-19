@@ -7,6 +7,7 @@ use gpui::{
     ParentElement, Render, SharedString, Stateful, StatefulInteractiveElement, Styled, Window,
     WindowBounds, WindowOptions, div, px, rgb, rgba, size, transparent_black,
 };
+use gpui::TaskExt as _;
 use ui_sdk_file_input::{
     File, FileInput, FileInputDropzoneProps, FileInputDropzoneTarget, FileInputOptions,
     format_file_size, relative_path,
@@ -329,7 +330,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

@@ -6,6 +6,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use gpui::prelude::FluentBuilder as _;
+use gpui::TaskExt as _;
 use gpui::{
     Animation, AnimationExt as _, AnyElement, App, AppContext, Bounds, BoxShadow, Context, Div,
     Entity, FocusHandle, FontFeatures, FontWeight, InteractiveElement, IntoElement, MouseMoveEvent,
@@ -636,7 +637,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         if !quiet {
             cx.activate(true);
         }

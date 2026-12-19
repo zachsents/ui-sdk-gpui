@@ -8,6 +8,7 @@ use gpui::{
     SharedString, Stateful, StatefulInteractiveElement, Styled, Window, WindowBounds,
     WindowOptions, div, px, rgb, rgba, size, text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_dialog::{
     AlertDialog, AlertDialogOptions, Dialog, DialogCloseProps, DialogCloseState,
     DialogContentProps, DialogOptions, DialogTriggerProps, DialogTriggerState, Modal,
@@ -203,7 +204,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

@@ -3,6 +3,7 @@
 //! submits with Command or Control+Enter, and disabled and read-only ones.
 
 use gpui::prelude::FluentBuilder;
+use gpui::TaskExt as _;
 use gpui::{
     App, AppContext, Bounds, Context, Entity, InteractiveElement, IntoElement, ParentElement, Render,
     SharedString, StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb,
@@ -262,7 +263,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

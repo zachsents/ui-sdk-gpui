@@ -5,6 +5,7 @@ use gpui::{
     App, AppContext, Bounds, Context, Entity, IntoElement, ParentElement, Render, SharedString, Styled,
     Window, WindowBounds, WindowOptions, div, px, rgb, size, text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_hover_card::{
     HoverCard, HoverCardArrowState, HoverCardContentProps, HoverCardOptions, HoverCardTriggerProps,
 };
@@ -118,7 +119,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

@@ -4,6 +4,7 @@ use gpui::{
     App, AppContext, Bounds, Context, Entity, IntoElement, ParentElement, Render, SharedString,
     StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb, size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_toggle::{Toggle, ToggleOptions, ToggleState};
 
 struct Example {
@@ -105,7 +106,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

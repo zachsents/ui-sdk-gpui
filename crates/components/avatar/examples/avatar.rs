@@ -9,6 +9,7 @@ use gpui::{
     IntoElement, ObjectFit, ParentElement, Render, StatefulInteractiveElement, Styled, StyledImage,
     WeakEntity, Window, WindowBounds, WindowOptions, div, px, rgb, size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_avatar::{Avatar, AvatarFallbackProps, AvatarLoadingStatus, AvatarOptions};
 use ui_sdk_kernel::roles::Role;
 use ui_sdk_kernel::{Aria, FocusMode};
@@ -177,7 +178,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(portrait, window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

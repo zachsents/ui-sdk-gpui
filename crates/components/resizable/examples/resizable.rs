@@ -7,6 +7,7 @@ use gpui::{
     SharedString, StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb,
     size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_kernel::Part;
 use ui_sdk_resizable::{
     PanelSizes, Resizable, ResizableHandleProps, ResizableHandleState, ResizableOptions,
@@ -218,7 +219,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

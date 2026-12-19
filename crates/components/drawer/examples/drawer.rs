@@ -6,6 +6,7 @@ use gpui::{
     StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, relative,
     rgb, rgba, size, text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_dialog::{DialogCloseProps, DialogCloseState, DialogTriggerProps, DialogTriggerState};
 use ui_sdk_drawer::{Drawer, DrawerContentProps, DrawerOptions, DrawerSide, SnapPoint};
 use ui_sdk_kernel::Part;
@@ -170,7 +171,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

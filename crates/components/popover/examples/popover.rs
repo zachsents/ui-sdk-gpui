@@ -6,6 +6,7 @@ use gpui::{
     App, AppContext, Bounds, Context, Entity, IntoElement, ParentElement, Render, SharedString,
     StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb, size, text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_platform::PhysicalSide;
 use ui_sdk_popover::{
     Popover, PopoverArrowState, PopoverContentProps, PopoverModal, PopoverOptions, PopoverShortcutProps,
@@ -209,7 +210,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

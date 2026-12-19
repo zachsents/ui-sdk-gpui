@@ -7,6 +7,7 @@ use gpui::{
     App, AppContext, Bounds, Context, Entity, IntoElement, ParentElement, Render, SharedString,
     StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb, size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_button::{Button, ButtonElement, ButtonOptions, ButtonState, ButtonType};
 use ui_sdk_forms::{Form, FormOptions};
 use ui_sdk_kernel::{ActionOutcome, Part};
@@ -163,7 +164,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

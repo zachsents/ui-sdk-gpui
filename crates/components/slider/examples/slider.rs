@@ -6,6 +6,7 @@ use gpui::{
     SharedString, StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb,
     size, text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_number::{NumberFormatOptions, NumberStyle};
 use ui_sdk_slider::{Slider, SliderOptions, SliderOrientation, SliderValue};
 
@@ -207,7 +208,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

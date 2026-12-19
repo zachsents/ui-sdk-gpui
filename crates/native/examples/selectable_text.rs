@@ -6,6 +6,7 @@ use gpui::{
     KeyDownEvent, ParentElement, Point, Render, Styled, Window, WindowBounds, WindowOptions, div, px, rgb,
     size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_native::{Join, SelectableText, TextSelection};
 
 const PARAGRAPHS: [&str; 3] = [
@@ -77,7 +78,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

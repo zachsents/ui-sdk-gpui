@@ -11,6 +11,7 @@ use gpui::{
     WindowBounds, WindowOptions, div, prelude::FluentBuilder, px, relative, rgb, size,
     transparent_black,
 };
+use gpui::TaskExt as _;
 use ui_sdk_kernel::{ChangeOptions, Part};
 use ui_sdk_number::{NumberFormat, NumberFormatOptions, NumberStyle, UnitDisplay};
 use ui_sdk_waterfall::{
@@ -350,7 +351,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

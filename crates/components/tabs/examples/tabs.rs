@@ -6,6 +6,7 @@ use gpui::{
     StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb, size,
     text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_tabs::{
     Tabs, TabsActivation, TabsOptions, TabsOrientation, TabsPanelProps, TabsTabProps, TabsTabState,
 };
@@ -116,7 +117,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

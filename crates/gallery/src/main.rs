@@ -7,6 +7,9 @@ use gpui::{
     WindowBounds,
     WindowOptions, div, point, prelude::FluentBuilder, px, rgb, size,
 };
+use gpui::TaskExt as _;
+
+mod http;
 
 mod sections {
     use gpui::{AnyView, App, Window};
@@ -122,16 +125,13 @@ fn main() {
     // name, as warnings. gpui's text system warns about duplicate system
     // fonts on every launch, so it's left out. `RUST_LOG` overrides both.
     env_logger::Builder::from_env(
-        env_logger::Env::default().default_filter_or("warn,gpui_apple::text_system=error"),
+        env_logger::Env::default().default_filter_or("warn,gpui_platform_apple::text_system=error"),
     )
     .init();
     gpui_platform::application().run(move |cx: &mut App| {
         ui_sdk_focus::bind_tab_keys(cx);
         ui_sdk_storage::init("ui-sdk-gallery", cx);
-        match reqwest_client::ReqwestClient::user_agent("ui-sdk gallery") {
-            Ok(client) => cx.set_http_client(std::sync::Arc::new(client)),
-            Err(error) => log::warn!("no HTTP client, so remote images won't load: {error}"),
-        }
+        cx.set_http_client(std::sync::Arc::new(http::Http::new("ui-sdk gallery")));
         let window_size = size(px(1040.), px(680.));
         // Quiet windows open in the bottom-right corner, out of the way of
         // whatever the person at this machine is doing.
@@ -159,7 +159,7 @@ fn main() {
                 cx.new(|cx| Gallery::new(window, cx))
             },
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         if !quiet {
             cx.activate(true);
         }

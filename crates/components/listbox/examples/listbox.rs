@@ -2,6 +2,7 @@
 //! the list, and a long list that scrolls.
 
 use gpui::prelude::FluentBuilder;
+use gpui::TaskExt as _;
 use gpui::{
     App, AppContext, Bounds, Context, Div, Entity, InteractiveElement, IntoElement, ParentElement, Render,
     SharedString, Stateful, StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, px, rgb,
@@ -253,7 +254,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

@@ -5,6 +5,7 @@ use gpui::{
     StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, div, ease_in_out, px,
     rgb, size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_collapsible::{
     Collapsible, CollapsibleOptions, CollapsiblePanelProps, CollapsiblePanelState,
 };
@@ -134,7 +135,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

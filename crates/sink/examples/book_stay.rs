@@ -11,6 +11,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use gpui::prelude::FluentBuilder;
+use gpui::TaskExt as _;
 use gpui::{
     AnyElement, App, AppContext, BoxShadow, Context, Corners, Entity, FontFeatures, FontWeight,
     InteractiveElement, IntoElement, LineCap, LineJoin, ParentElement, PathBuilder, PathStyle,
@@ -634,7 +635,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         if !quiet {
             cx.activate(true);
         }

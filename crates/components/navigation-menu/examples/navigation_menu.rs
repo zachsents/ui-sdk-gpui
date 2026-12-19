@@ -6,6 +6,7 @@ use gpui::{
     ParentElement, Render, SharedString, StatefulInteractiveElement, Styled, Window, WindowBounds,
     WindowOptions, div, px, rgb, size, text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_navigation_menu::{
     NavigationMenu, NavigationMenuContentProps, NavigationMenuLinkProps, NavigationMenuOptions,
     NavigationMenuOrientation, NavigationMenuTriggerProps, NavigationMenuViewportProps,
@@ -140,7 +141,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }

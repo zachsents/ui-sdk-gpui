@@ -13,6 +13,7 @@ use gpui::{
     SharedString, StatefulInteractiveElement, Styled, Window, WindowBounds, WindowOptions, canvas,
     div, point, prelude::FluentBuilder, px, relative, text,
 };
+use gpui::TaskExt as _;
 use ui_sdk_color::{Color, ColorMixOptions, ColorSpace, convert_color, mix_color};
 use ui_sdk_drag_and_drop::on_pointer_down;
 use ui_sdk_focus::{GridCell, GridFocus, GridFocusOptions};
@@ -782,7 +783,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         if !quiet {
             cx.activate(true);
         }

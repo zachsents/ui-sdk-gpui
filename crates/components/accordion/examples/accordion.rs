@@ -6,6 +6,7 @@ use gpui::{
     Render, SharedString, Stateful, StatefulInteractiveElement, Styled, Window, WindowBounds,
     WindowOptions, div, ease_in_out, px, rgb, size,
 };
+use gpui::TaskExt as _;
 use ui_sdk_accordion::{
     Accordion, AccordionItemProps, AccordionOptions, AccordionPanelProps, AccordionPanelState,
     AccordionTriggerProps,
@@ -158,7 +159,7 @@ fn main() {
             },
             |window, cx| cx.new(|cx| Example::new(window, cx)),
         )
-        .unwrap();
+        .detach_and_log_err(cx);
         cx.activate(true);
     });
 }
