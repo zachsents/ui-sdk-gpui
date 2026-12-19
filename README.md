@@ -17,7 +17,7 @@ Depend on a tag of this repository, with the gpui release that tag builds agains
 
 ```toml
 [dependencies]
-ui-sdk = { git = "https://github.com/zachsents/ui-sdk-gpui", tag = "v0.5.0" }
+ui-sdk = { git = "https://github.com/zachsents/ui-sdk-gpui", tag = "v0.6.0" }
 gpui = "0.3"
 gpui_platform = { version = "0.3", features = ["font-kit"] }
 env_logger = "0.11"

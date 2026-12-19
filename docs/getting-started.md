@@ -17,7 +17,7 @@ cd settings
 
 ```toml
 [dependencies]
-ui-sdk = { git = "https://github.com/zachsents/ui-sdk-gpui", tag = "v0.5.0" }
+ui-sdk = { git = "https://github.com/zachsents/ui-sdk-gpui", tag = "v0.6.0" }
 gpui = "0.3"
 gpui_platform = { version = "0.3", features = ["font-kit"] }
 
